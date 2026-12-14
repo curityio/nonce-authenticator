@@ -30,6 +30,10 @@
 </div>
 
 <form method="post" action="$_authUrl">
+    #* Same as the fragments/csrf-token template, which older versions of the server do not have. *#
+    #if ($_csrfTokenValidationEnabled && $_csrfToken)
+    <input type="hidden" name="_csrfToken" value="$_csrfToken"/>
+    #end
 
     <h1 class="mt0 center">
         #message("${_templatePrefix}.view.title")
