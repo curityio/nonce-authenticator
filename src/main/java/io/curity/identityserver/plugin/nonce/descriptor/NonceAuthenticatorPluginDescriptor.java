@@ -27,6 +27,7 @@ import se.curity.identityserver.sdk.authentication.AuthenticatorRequestHandler;
 import se.curity.identityserver.sdk.haapi.RepresentationFunction;
 import se.curity.identityserver.sdk.plugin.ManagedObject;
 import se.curity.identityserver.sdk.plugin.descriptor.AuthenticatorPluginDescriptor;
+import se.curity.identityserver.sdk.web.RequestHandlerSet;
 
 import java.util.Map;
 import java.util.Optional;
@@ -70,5 +71,15 @@ public final class NonceAuthenticatorPluginDescriptor implements AuthenticatorPl
     public @Nullable Map<String, Class<? extends RepresentationFunction>> getRepresentationFunctions()
     {
         return unmodifiableMap(singletonMap("authenticate/get", NonceRepresentationFunction.class));
+    }
+
+    /**
+     * The anonymous endpoint is called directly by an application. The authentication endpoint is only posted to by
+     * the page of this authenticator, or by an API client, whose requests are never cross-site, so it is not listed.
+     */
+    @Override
+    public RequestHandlerSet allowedHandlersForCrossSiteNonSafeRequests()
+    {
+        return RequestHandlerSet.of(NonceAuthenticatorAnonymousRequestHandler.class);
     }
 }
